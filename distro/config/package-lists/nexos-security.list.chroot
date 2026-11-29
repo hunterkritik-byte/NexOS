@@ -1,24 +1,38 @@
-# NexOS authorized security / bug-hunting toolkit
-# These are normal Debian packages; users are responsible for authorized use.
-nmap
+# NexOS Security Workstation — defensive administration and analysis tools.
+# This profile is included in the live ISO by Debian live-build.
+# Use tools only on systems and networks you own or are authorized to assess.
+
+# Host hardening and security auditing
+lynis
+aide
+debsums
+fail2ban
+nftables
+
+# Malware detection and rule-based file inspection
+clamav
+clamav-freshclam
+yara
+
+# Network visibility and troubleshooting
 wireshark
 tshark
 tcpdump
-netcat-openbsd
-dnsutils
-whois
-curl
-wget
-git
-python3
-python3-pip
-python3-venv
+
+# Digital forensics and disk investigation
+sleuthkit
+testdisk
+
+# Encryption and credential hygiene
+cryptsetup
+keepassxc
+
+# Developer and incident-response utilities
 jq
-ripgrep
+lsof
+strace
 gdb
 binutils
-strace
-ltrace
-ghex
-nikto
-sqlmap
+python3
+python3-venv
+ripgrep
