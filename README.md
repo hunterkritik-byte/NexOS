@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <strong>A practical Debian-based Linux desktop distribution built for everyday use.</strong>
+  <strong>A Debian-based Linux workstation for everyday computing, defensive security, and development.</strong>
 </p>
 
 <p align="center">
@@ -241,7 +241,7 @@ See [docs/ROADMAP.md](docs/ROADMAP.md).
 - [Roadmap](docs/ROADMAP.md)
 - [Original OS Architecture](docs/ARCHITECTURE.md)
 - [Contributing Guide](CONTRIBUTING.md)
-- [Security Policy](SECURITY.md)
+- [Security Policy](SECURITY.md)\n- [Security Workstation Guide](docs/SECURITY-WORKSTATION.md)
 
 ## 🐛 Bug Reports & Security
 

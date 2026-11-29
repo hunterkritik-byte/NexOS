@@ -1,0 +1,65 @@
+#!/bin/sh
+# NexOS Security Audit — read-only local security posture overview.
+# This script does not scan remote hosts, change firewall rules, or modify files.
+set -u
+
+section() { printf '\n== %s ==\n' "$1"; }
+have() { command -v "$1" >/dev/null 2>&1; }
+run_check() {
+    label=$1
+    shift
+    printf '\n-- %s --\n' "$label"
+    if have "$1"; then
+        "$@" 2>&1 || printf '[!] Check returned a non-zero status.\n'
+    else
+        printf '[i] Required command not installed: %s\n' "$1"
+    fi
+}
+
+printf 'NexOS Security Audit\n'
+printf 'Read-only local checks; results stay on this machine.\n'
+printf 'Host: %s | Date: %s\n' "$(hostname 2>/dev/null || printf unknown)" "$(date -Is 2>/dev/null || date)"
+
+section "System"
+run_check "Distribution" cat /etc/os-release
+run_check "Kernel" uname -a
+run_check "Pending package upgrades (local APT metadata)" sh -c "apt list --upgradable 2>/dev/null | sed -n '1,25p'"
+
+section "Mandatory access control"
+if have aa-status; then
+    aa-status 2>&1 || true
+elif have apparmor_status; then
+    apparmor_status 2>&1 || true
+else
+    printf '[i] AppArmor status utility not installed.\n'
+fi
+
+section "Firewall"
+run_check "UFW status" ufw status verbose
+run_check "nftables ruleset (may require elevated privileges)" nft list ruleset
+
+section "Security services"
+run_check "Audit daemon" systemctl is-active auditd
+run_check "Fail2ban" fail2ban-client status
+run_check "Automatic updates" systemctl is-enabled unattended-upgrades
+
+section "Malware detection"
+run_check "ClamAV version" clamscan --version
+run_check "ClamAV database updater version" freshclam --version
+run_check "YARA version" yara --version
+
+section "Network listeners"
+run_check "Local listening sockets (process details may require root)" ss -tulpn
+
+section "Audit tooling"
+run_check "Lynis version" lynis --version
+run_check "AIDE version" aide --version
+
+cat <<'EOF'
+
+Notes:
+- A missing command or inactive service is an observation, not proof of compromise.
+- This report is not a certification or a complete security assessment.
+- Run privileged checks only when you understand the output and trust the machine.
+- Only assess systems and networks you own or have explicit permission to administer.
+EOF

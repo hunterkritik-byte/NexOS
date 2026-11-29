@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=NexOS Security Audit
+Comment=Review local security settings and defensive tools
+Exec=xfce4-terminal --title="NexOS Security Audit" --execute=/usr/local/bin/nexos-security-audit
+Icon=security-high
+Terminal=false
+Categories=System;Security;
+Keywords=security;audit;apparmor;firewall;lynis;
