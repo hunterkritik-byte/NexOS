@@ -23,9 +23,10 @@ tcpdump
 sleuthkit
 testdisk
 
-# Encryption and credential hygiene
+# Encryption, credential hygiene, and encrypted backups
 cryptsetup
 keepassxc
+deja-dup
 
 # Developer and incident-response utilities
 jq
