@@ -25,9 +25,10 @@ It is not an anonymity product, a penetration-testing certification, or a guaran
 - **lsof** — inspect local open files and sockets.
 - **jq** — parse structured JSON output.
 
-### Privacy and developer support
+### Privacy, backups, and developer support
 - **KeePassXC** — local password vault.
 - **cryptsetup** — Linux disk encryption management.
+- **NexOS Secure Backup (Déjà Dup)** — graphical encrypted, incremental backup and restore workflow. Users choose destinations, passphrases, and schedules; backups are not started automatically.
 - **strace / gdb** — local application debugging and troubleshooting.
 
 ## NexOS Security Audit
@@ -49,6 +50,10 @@ The utility performs read-only local checks for:
 
 Some checks may need administrator privileges for complete output. The script does not alter firewall rules, start services, run remote scans, or change system configuration.
 
+## Secure backups
+
+Open **NexOS Secure Backup** from the XFCE application menu or run `deja-dup`. Configure a separate backup destination, enable encryption, store the passphrase separately, and test restoring a small file before relying on the backup. See [NexOS Secure Backup](NEXOS-SECURE-BACKUP.md) for the setup guide.
+
 ## Safe operating defaults
 
 1. Keep AppArmor enabled and review profile status after major changes.
@@ -59,6 +64,7 @@ Some checks may need administrator privileges for complete output. The script do
 6. Treat audit output as evidence for review, not a definitive security verdict.
 7. Capture or inspect network traffic only on networks and devices you own or are authorized to assess.
 8. Keep credentials, private keys, packet captures, and forensic images out of public issue reports.
+9. Keep at least one backup copy disconnected when it is not being updated, and test restoration regularly.
 
 ## Scope and limitations
 
