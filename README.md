@@ -79,6 +79,7 @@ The original from-scratch Rust kernel experiment remains a separate research tra
 - 🔤 Liberation and Noto Color Emoji fonts
 - 🛠️ Common Linux administration and developer utilities
 - 🔐 NexOS security defaults
+- 💾 Encrypted graphical backups and file recovery with NexOS Secure Backup
 - 📦 Debian package ecosystem
 - 🔧 Live-build based image pipeline
 - 🧪 Automated ISO/boot validation
