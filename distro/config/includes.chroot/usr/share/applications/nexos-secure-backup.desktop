@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=NexOS Secure Backup
+Comment=Create and restore encrypted personal backups
+Exec=deja-dup
+Icon=deja-dup
+Terminal=false
+Categories=System;Utility;Archiving;
+Keywords=backup;restore;encryption;recovery;
