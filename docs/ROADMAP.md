@@ -46,6 +46,9 @@ NexOS now has two tracks:
 - [x] AppArmor profile set foundation
 - [x] Firewall defaults
 - [x] NexOS recovery tools
+- [x] Encrypted graphical backup/restore package (Déjà Dup)
+- [x] NexOS Secure Backup XFCE launcher and setup guide
+- [ ] Validate backup creation and test restore in a clean live ISO/QEMU session
 - [ ] Rollback/update recovery strategy
 - [ ] Reproducible image verification
 
