@@ -4,3 +4,8 @@ mkdir -p /usr/share/backgrounds /usr/share/plymouth/themes/nexos
 if command -v plymouth-set-default-theme >/dev/null 2>&1; then
   plymouth-set-default-theme nexos 2>/dev/null || true
 fi
+
+# Make the read-only NexOS Security Audit utility executable in the image.
+if [ -f /usr/local/bin/nexos-security-audit ]; then
+  chmod 0755 /usr/local/bin/nexos-security-audit
+fi
